@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeHer - Women's Safety App</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="screen active">
+            <div class="loading-content">
+                <div class="logo">
+                    <i class="fas fa-shield-alt"></i>
+                    <h1>SafeHer</h1>
+                </div>
+                <div class="loading-spinner"></div>
+                <p>Securing your safety...</p>
+            </div>
+        </div>
+
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <h1>SafeHer</h1>
+                    </div>
+                    <p>Your personal safety companion</p>
+                </div>
+                
+                <form id="login-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Sign In</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Don't have an account? <a href="#" id="show-register">Sign Up</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Screen -->
+        <div id="register-screen" class="screen">
+            <div class="auth-container">
+                <div class="auth-header">
+                    <div class="logo">
+                        <i class="fas fa-shield-alt"></i>
+                        <h1>SafeHer</h1>
+                    </div>
+                    <p>Create your safety profile</p>
+                </div>
+                
+                <form id="register-form" class="auth-form">
+                    <div class="form-group">
+                        <label for="register-username">Full Name</label>
+                        <input type="text" id="register-username" required>
+                        <i class="fas fa-user"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-phone">Phone Number</label>
+                        <input type="tel" id="register-phone" required>
+                        <i class="fas fa-phone"></i>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                        <i class="fas fa-lock"></i>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Create Account</button>
+                </form>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="#" id="show-login">Sign In</a></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen">
+            <header class="app-header">
+                <div class="header-left">
+                    <div class="logo-small">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>SafeHer</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="status-indicator">
+                        <span id="safety-status">Safe</span>
+                        <div id="status-dot" class="safe"></div>
+                    </div>
+                    <button id="profile-btn" class="icon-btn">
+                        <i class="fas fa-user-circle"></i>
+                    </button>
+                </div>
+            </header>
+            
+            <main class="main-content">
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <button id="emergency-btn" class="emergency-button">
+                        <div class="emergency-icon">
+                            <i class="fas fa-exclamation-triangle"></i>
+                        </div>
+                        <span>EMERGENCY</span>
+                        <div class="pulse-ring"></div>
+                    </button>
+                    
+                    <div class="action-buttons">
+                        <button id="share-location-btn" class="action-btn">
+                            <i class="fas fa-share-alt"></i>
+                            <span>Share Location</span>
+                        </button>
+                        <button id="start-journey-btn" class="action-btn">
+                            <i class="fas fa-route"></i>
+                            <span>Start Journey</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Current Journey Card -->
+                <div class="journey-card" id="journey-card">
+                    <div class="card-header">
+                        <h3>Current Journey</h3>
+                        <button id="end-journey-btn" class="btn-secondary small">End</button>
+                    </div>
+                    <div class="journey-info">
+                        <div class="journey-route">
+                            <div class="route-point">
+                                <i class="fas fa-circle start"></i>
+                                <span id="from-location">Home</span>
+                            </div>
+                            <div class="route-line"></div>
+                            <div class="route-point">
+                                <i class="fas fa-map-marker-alt destination"></i>
+                                <span id="to-location">Work</span>
+                            </div>
+                        </div>
+                        <div class="journey-details">
+                            <div class="detail-item">
+                                <i class="fas fa-clock"></i>
+                                <span>ETA: <span id="arrival-time">08:45 AM</span></span>
+                            </div>
+                            <div class="detail-item">
+                                <i class="fas fa-users"></i>
+                                <span>Sharing with <span id="sharing-count">3</span> contacts</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-container">
+                        <div class="progress-bar">
+                            <div id="journey-progress" class="progress"></div>
+                        </div>
+                        <span class="progress-text"><span id="progress-percentage">0</span>% Complete</span>
+                    </div>
+                </div>
+                
+                <!-- Trusted Contacts -->
+                <div class="contacts-section">
+                    <div class="section-header">
+                        <h3>Trusted Contacts</h3>
+                        <button id="add-contact-btn" class="btn-secondary small">
+                            <i class="fas fa-plus"></i> Add
+                        </button>
+                    </div>
+                    <div id="trusted-contacts-list" class="contacts-list">
+                        <!-- Contacts will be dynamically added here -->
+                    </div>
+                </div>
+                
+                <!-- Safety Tips -->
+                <div class="safety-tips">
+                    <div class="section-header">
+                        <h3>Safety Tips</h3>
+                    </div>
+                    <div class="tip-card">
+                        <i class="fas fa-lightbulb"></i>
+                        <p>Always share your location when traveling alone, especially at night.</p>
+                    </div>
+                </div>
+            </main>
+            
+            <!-- Bottom Navigation -->
+            <nav class="bottom-nav">
+                <button class="nav-item active" data-screen="home">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </button>
+                <button class="nav-item" data-screen="map">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Map</span>
+                </button>
+                <button class="nav-item" data-screen="contacts">
+                    <i class="fas fa-user-friends"></i>
+                    <span>Contacts</span>
+                </button>
+                <button class="nav-item" data-screen="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </button>
+            </nav>
+        </div>
+
+        <!-- Map Screen -->
+        <div id="map-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Live Location</h2>
+                <button id="center-location-btn" class="icon-btn">
+                    <i class="fas fa-crosshairs"></i>
+                </button>
+            </div>
+            
+            <div class="map-container" id="map-container">
+                <!-- Google Maps will be embedded here -->
+            </div>
+            
+            <div class="map-overlay">
+                <div class="location-info">
+                    <div class="info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span id="current-address">Loading address...</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-users"></i>
+                        <span>Sharing with <span id="sharing-count">3</span> contacts</span>
+                    </div>
+                    <div class="info-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Last updated: <span id="last-updated">Just now</span></span>
+                    </div>
+                </div>
+                
+                <div class="map-actions">
+                    <button id="share-current-location-btn" class="btn-primary">
+                        <i class="fas fa-share-alt"></i>
+                        Share Current Location
+                    </button>
+                    <button id="send-sos-btn" class="btn-secondary danger">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Send SOS
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Emergency Screen -->
+        <div id="emergency-screen" class="screen">
+            <div class="emergency-header">
+                <div class="emergency-status">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h2>EMERGENCY ACTIVATED</h2>
+                    <div class="emergency-timer" id="emergency-timer">00:00</div>
+                </div>
+            </div>
+            
+            <div class="emergency-content">
+                <div class="emergency-message">
+                    <div class="alert-animation">
+                        <div class="alert-circle"></div>
+                        <div class="alert-circle"></div>
+                        <div class="alert-circle"></div>
+                    </div>
+                    
+                    <h3>Help is on the way</h3>
+                    <ul class="emergency-actions-list">
+                        <li><i class="fas fa-check-circle"></i> Emergency contacts notified</li>
+                        <li><i class="fas fa-check-circle"></i> Location shared with authorities</li>
+                        <li><i class="fas fa-check-circle"></i> Live stream activated</li>
+                        <li><i class="fas fa-check-circle"></i> Emergency services contacted</li>
+                    </ul>
+                </div>
+                
+                <div class="emergency-controls">
+                    <button id="call-police-btn" class="emergency-action-btn">
+                        <i class="fas fa-phone"></i>
+                        Call Police
+                    </button>
+                    <button id="call-ambulance-btn" class="emergency-action-btn">
+                        <i class="fas fa-ambulance"></i>
+                        Call Ambulance
+                    </button>
+                    <button id="start-stream-btn" class="emergency-action-btn">
+                        <i class="fas fa-video"></i>
+                        Start Live Stream
+                    </button>
+                    <button id="data-wipe-btn" class="emergency-action-btn danger">
+                        <i class="fas fa-trash-alt"></i>
+                        Wipe Data & Go Private
+                    </button>
+                    
+                    <button id="cancel-emergency-btn" class="cancel-btn">
+                        <i class="fas fa-times"></i>
+                        Cancel Emergency
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contacts Screen -->
+        <div id="contacts-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Emergency Contacts</h2>
+                <button id="add-contact-modal-btn" class="icon-btn">
+                    <i class="fas fa-plus"></i>
+                </button>
+            </div>
+            
+            <main class="main-content">
+                <div id="contacts-list" class="contacts-list">
+                    <!-- Contacts will be dynamically loaded here -->
+                </div>
+            </main>
+        </div>
+
+        <!-- Settings Screen -->
+        <div id="settings-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-btn">
+                    <i class="fas fa-arrow-left"></i>
+                </button>
+                <h2>Settings</h2>
+            </div>
+            
+            <main class="main-content">
+                <div class="settings-section">
+                    <h3>Safety Settings</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span>Auto-activate when leaving home</span>
+                            <small>Automatically start tracking when you leave your home location</small>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="auto-activate-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                    
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span>Emergency timeout</span>
+                            <small>Time before automatic emergency activation</small>
+                        </div>
+                        <select id="emergency-timeout-select">
+                            <option value="30">30 minutes</option>
+                            <option value="60" selected>1 hour</option>
+                            <option value="120">2 hours</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Privacy Settings</h3>
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <span>Share location with contacts</span>
+                            <small>Allow trusted contacts to see your real-time location</small>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="share-location-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="settings-section">
+                    <h3>Account</h3>
+                    <button id="logout-btn" class="btn-secondary">
+                        <i class="fas fa-sign-out-alt"></i>
+                        Logout
+                    </button>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Add Contact Modal -->
+    <div id="add-contact-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Emergency Contact</h3>
+                <button class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="add-contact-form" class="modal-form">
+                <div class="form-group">
+                    <label for="contact-name">Full Name</label>
+                    <input type="text" id="contact-name" required>
+                    <i class="fas fa-user"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-phone">Phone Number</label>
+                    <input type="tel" id="contact-phone" required>
+                    <i class="fas fa-phone"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-email">Email (Optional)</label>
+                    <input type="email" id="contact-email">
+                    <i class="fas fa-envelope"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="contact-relationship">Relationship</label>
+                    <select id="contact-relationship" required>
+                        <option value="">Select relationship</option>
+                        <option value="family">Family Member</option>
+                        <option value="friend">Friend</option>
+                        <option value="colleague">Colleague</option>
+                        <option value="other">Other</option>
+                    </select>
+                    <i class="fas fa-heart"></i>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-add-contact">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Add Contact
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Journey Setup Modal -->
+    <div id="journey-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Start New Journey</h3>
+                <button class="close-btn">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <form id="journey-form" class="modal-form">
+                <div class="form-group">
+                    <label for="journey-destination">Destination</label>
+                    <input type="text" id="journey-destination" placeholder="Where are you going?" required>
+                    <i class="fas fa-map-marker-alt"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="journey-eta">Expected Arrival Time</label>
+                    <input type="datetime-local" id="journey-eta" required>
+                    <i class="fas fa-clock"></i>
+                </div>
+                
+                <div class="form-group">
+                    <label for="journey-contacts">Notify Contacts</label>
+                    <div id="journey-contacts-list" class="checkbox-list">
+                        <!-- Contact checkboxes will be populated here -->
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" id="cancel-journey">
+                        Cancel
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        Start Journey
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Container -->
+    <div id="notification-container"></div>
+
+    <!-- Scripts -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_GOOGLE_MAPS_API_KEY&libraries=places"></script>
+    <script src="https://cdn.socket.io/4.7.2/socket.io.min.js"></script>
+    <script src="ai-features.js"></script>
+    <script src="voice-assistant.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
